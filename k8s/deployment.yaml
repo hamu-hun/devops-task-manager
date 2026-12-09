@@ -1,4 +1,3 @@
-
 apiVersion: apps/v1
 kind: Deployment
 
@@ -18,8 +17,11 @@ spec:
         app: task-manager
 
     spec:
-      containers:
+        containers:
         - name: task-manager
           image: ghcr.io/hamu-hun/devops-task-manager:latest
+          envFrom:
+            - configMapRef:
+                name: task-manager-config
           ports:
             - containerPort: 5000
