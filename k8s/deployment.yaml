@@ -17,11 +17,11 @@ spec:
         app: task-manager
 
     spec:
-        containers:
-        - name: task-manager
-          image: ghcr.io/hamu-hun/devops-task-manager:latest
-          envFrom:
-            - configMapRef:
-                name: task-manager-config
-          ports:
-            - containerPort: 5000
+      containers:
+      - name: task-manager
+        image: ghcr.io/hamu-hun/devops-task-manager:latest
+        envFrom:
+        - configMapRef:
+          name: task-manager-config
+        ports:
+          - containerPort: 5000
